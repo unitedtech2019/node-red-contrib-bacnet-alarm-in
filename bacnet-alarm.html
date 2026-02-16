@@ -1,0 +1,79 @@
+<script type="text/javascript">
+  RED.nodes.registerType("bacnet-connection", {
+    category: "config",
+    defaults: {
+      name: { value: "" },
+      port: { value: 47808, required: true, validate: RED.validators.number() },
+      interface: { value: "" },
+      broadcastAddress: { value: "255.255.255.255" },
+      apduTimeout: { value: 3000, validate: RED.validators.number() }
+    },
+    label: function () {
+      return this.name || ("BACnet " + (this.interface || "0.0.0.0") + ":" + this.port);
+    }
+  });
+
+  RED.nodes.registerType("bacnet-alarm-in", {
+    category: "BACnet",
+    color: "#c7e9c0",
+    defaults: {
+      name: { value: "" },
+      connection: { value: "", type: "bacnet-connection", required: true },
+      autoAck: { value: true }
+    },
+    inputs: 0,
+    outputs: 1,
+    icon: "alert.svg",
+    label: function () {
+      return this.name || "BACnet Alarm In";
+    }
+  });
+</script>
+
+<script type="text/html" data-template-name="bacnet-connection">
+  <div class="form-row">
+    <label for="node-config-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-config-input-name" placeholder="BACnet Connection">
+  </div>
+
+  <div class="form-row">
+    <label for="node-config-input-port"><i class="fa fa-random"></i> UDP Port</label>
+    <input type="number" id="node-config-input-port" placeholder="47808">
+  </div>
+
+  <div class="form-row">
+    <label for="node-config-input-interface"><i class="fa fa-sitemap"></i> Interface (optional)</label>
+    <input type="text" id="node-config-input-interface" placeholder="e.g. 192.168.1.10">
+  </div>
+
+  <div class="form-row">
+    <label for="node-config-input-broadcastAddress"><i class="fa fa-bullhorn"></i> Broadcast</label>
+    <input type="text" id="node-config-input-broadcastAddress" placeholder="255.255.255.255">
+  </div>
+
+  <div class="form-row">
+    <label for="node-config-input-apduTimeout"><i class="fa fa-clock-o"></i> APDU Timeout (ms)</label>
+    <input type="number" id="node-config-input-apduTimeout" placeholder="3000">
+  </div>
+</script>
+
+<script type="text/html" data-template-name="bacnet-alarm-in">
+  <div class="form-row">
+    <label for="node-input-name"><i class="fa fa-tag"></i> Name</label>
+    <input type="text" id="node-input-name" placeholder="BACnet Alarm In">
+  </div>
+
+  <div class="form-row">
+    <label for="node-input-connection"><i class="fa fa-plug"></i> Connection</label>
+    <input type="text" id="node-input-connection">
+  </div>
+
+  <div class="form-row">
+    <label for="node-input-autoAck"><i class="fa fa-check"></i> Auto-ACK confirmed</label>
+    <input type="checkbox" id="node-input-autoAck" style="width:auto;">
+  </div>
+
+  <div class="form-tips">
+    Outputs a message for every BACnet Event Notification (confirmed/unconfirmed).
+  </div>
+</script>

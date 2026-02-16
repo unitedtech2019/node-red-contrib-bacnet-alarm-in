@@ -1,0 +1,16 @@
+{
+  "name": "node-red-contrib-bacnet-alarm-in",
+  "version": "0.1.0",
+  "description": "Node-RED node to receive BACnet confirmed/unconfirmed event notifications (alarms)",
+  "main": "bacnet-alarm.js",
+  "keywords": ["node-red", "bacnet", "alarm", "event", "notification", "bacstack"],
+  "license": "MIT",
+  "dependencies": {
+    "bacstack": "^0.0.1-beta.14"
+  },
+  "node-red": {
+    "nodes": {
+      "bacnet-alarm": "bacnet-alarm.js"
+    }
+  }
+}
